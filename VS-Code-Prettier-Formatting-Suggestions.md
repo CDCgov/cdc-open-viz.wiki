@@ -1,5 +1,3 @@
-# Prettier Formatting Suggestions in VS Code:
-
 The pre commit hook should run automatically, but if you want to format your code as you go, this might help.
 
 ## Add VS Code Prettier Extension
