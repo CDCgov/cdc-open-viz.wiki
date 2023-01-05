@@ -2,7 +2,7 @@
 
 `​!**/node_modules, !**/dist`​
 
-- Use `​// eslint-disable-line`​ and `​// eslint-disable-next-line​ sparingly`. You might also want to consider ignoring a single instead of everything ​
+- Use `​// eslint-disable-line`​ and `​// eslint-disable-next-line​` sparingly. You might also want to consider ignoring a single instead of everything ​
 
 ie. // `eslint-disable-next-line [rule name here]​`
 
