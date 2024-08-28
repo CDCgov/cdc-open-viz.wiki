@@ -1,4 +1,4 @@
-jQuery( document ).ready( function( $ ) {
+`jQuery( document ).ready( function( $ ) {
     var $temporaryInput = $(".cdc-viz-editor-hidden-temp-input");
     var $persistedInput = $(".cdc-viz-editor-hidden-input");
     var $vizContainer = $(".wcms-viz-container");
@@ -183,4 +183,4 @@ jQuery( document ).ready( function( $ ) {
     return false;
 
 
-});
+});`
