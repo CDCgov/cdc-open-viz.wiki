@@ -1,4 +1,5 @@
-`jQuery( document ).ready( function( $ ) {
+```js
+jQuery( document ).ready( function( $ ) {
     var $temporaryInput = $(".cdc-viz-editor-hidden-temp-input");
     var $persistedInput = $(".cdc-viz-editor-hidden-input");
     var $vizContainer = $(".wcms-viz-container");
@@ -9,13 +10,6 @@
         updateDetailsOnScreen( e.detail );
     }, false)
 
-  /**
-   * Callback for the visualization editor. Catches the config object from COVE,
-   * then displays some info to the users on the screen.
-   *
-   * @param config
-   * @returns {boolean}
-   */
     function updateDetailsOnScreen( config ) {
 
       //Get config object
@@ -28,15 +22,6 @@
         return false;
       }
 
-    /**
-     * Retrieve config property and return it with HTML wrappers
-     *
-     * @param pathArr
-     * @param title
-     * @param defaultVal
-     * @param alwaysShow
-     * @returns {string|string}
-     */
       const getPropHtml = (pathArr, title, defaultVal = 'Not Set', alwaysShow = true) => {
         let val = getConfigProp( pathArr )
 
@@ -47,9 +32,6 @@
         return undefined !== val ? getHtml( title, val) : '';
       }
 
-    /**
-     * List of friendly translations
-     */
       const friendlies = {
         'us': 'U.S.',
         'world': 'World',
@@ -62,13 +44,6 @@
         'map': 'Map'
       }
 
-    /**
-     * Get HTML snippet for screen
-     *
-     * @param title
-     * @param val
-     * @returns {string}
-     */
       const getHtml = (title,val) => {
         if ( friendlies.hasOwnProperty( val ) ) {
           val = friendlies[val];
@@ -76,12 +51,6 @@
         return '<div>' + title + ':</div><div>' + val + '</div>';
       }
 
-    /**
-     * Safely retrieve a prop from the configuration object
-     *
-     * @param pathArr
-     * @returns {*}
-     */
       const getConfigProp = (pathArr) => {
         return pathArr.reduce((configObject, key) =>
           (configObject && configObject[key] !== 'undefined') ? configObject[key] : undefined, configObject);
@@ -183,4 +152,5 @@
     return false;
 
 
-});`
+});
+```
