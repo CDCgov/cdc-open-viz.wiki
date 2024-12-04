@@ -1,4 +1,4 @@
-This guide walks you through integrating the necessary files for your custom JavaScript plugin. The plugin includes React components, uses Webpack for bundling, and listens for events to update the page. Follow these steps to set up everything correctly.
+This guide walks you through integrating the necessary files for your custom JavaScript plugin. The plugin includes importing the COVE react components, uses Webpack for bundling, and listens for events to update the page. Follow these steps to set up everything correctly.
 
 ### JS Overview
 ```
