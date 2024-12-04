@@ -16,15 +16,6 @@ cove-plugin/
 ├── your-plugin.php          # Main PHP file for the plugin
 ```
 
-
-## Step 2. Run npm install
-`npm install`
-
-## Step 3. Test running webpack and debug any issues
-`npm run start`
-
-## Files
-
 <details>
   <summary>Click to expand package.json</summary>
 
@@ -796,7 +787,15 @@ jQuery( document ).ready( function( $ ) {
 ```
 </details>
 
-## Update enqueue scripts for WP
+
+## Step 2. Run npm install
+`npm install`
+
+## Step 3. Test running webpack and debug any issues
+`npm run start`
+
+
+## Step 4Update enqueue scripts for WP
 ```cove-plugin.php
 <?php
 /**
@@ -836,3 +835,9 @@ function your_plugin_enqueue_assets() {
 // Hook to enqueue assets
 add_action( 'wp_enqueue_scripts', 'your_plugin_enqueue_assets' );
 ```
+
+## Step 5. Create a new content type
+You'll want to create a new content type that has a div for `<div class="wcms-viz-container"></div>` on the edit screen. This will be where React renders the editor. You'll also want two hidden inputs on the page with the class names `.cdc-viz-editor-hidden-temp-input` and `.cdc-viz-editor-hidden-input` to save the JSON from the editor into.
+
+## Step 6. Handle Saving the Data
+Save the data from the hidden input to your database.
