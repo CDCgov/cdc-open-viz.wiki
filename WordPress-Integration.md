@@ -131,15 +131,7 @@ module.exports = (env, { mode }) => ({
             },
             template: './src/index.html',  // Path to the HTML template file
             inject: false,  // We handle the injection manually in the template
-        }),
-
-        // A separate template used for the SSI (Server Side Include) integration for WCMS maps
-        new HtmlWebpackPlugin({
-            filename: 'ssi.html',  // Output filename for this specific HTML file
-            template: './src/ssi.html',  // Path to the SSI template file
-            publicPath: '/TemplatePackage/contrib/widgets/openVizWrapper/dist/',  // Base path for assets
-            inject: 'body',  // Injects script tags into the body
-        }),
+        })
     ],
 
     // Module resolution configuration
