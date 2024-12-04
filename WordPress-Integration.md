@@ -224,6 +224,8 @@ module.exports = (env, { mode }) => ({
 </details>
 
 ## index.js
+This script dynamically loads a React-based widget inside specified containers on a web page. It allows for flexibility in how the widget is configured by passing parameters via HTML data attributes or URL query parameters. It also ensures compatibility with both development and production environments and integrates with the CDC’s content management system. The configuration is loaded from a URL or directly passed as a JSON object, and the widget is rendered using React.
+
 <details>
 <summary>Click to expand index.js</summary>
 
