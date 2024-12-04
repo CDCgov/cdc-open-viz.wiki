@@ -63,6 +63,9 @@ These docs attempt to share how to create the editor in WordPress.
 </details>
 
 ## webpack.config.js
+<details>
+<summary>Click to expand webpack.config.js</summary>
+
 ```.js
 const path = require('path');
 const TerserPlugin = require('terser-webpack-plugin');
@@ -211,6 +214,7 @@ module.exports = (env, { mode }) => ({
     },
 });
 ```
+</details>
 
 ## index.js
 ```.js
