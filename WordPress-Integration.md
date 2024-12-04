@@ -338,6 +338,8 @@ module.exports = (env, { mode }) => ({
 </details>
 
 ## wrapper.js
+<details>
+<summary>Click to expand wrapper.s</summary>
 
 ```.js
 import React, { useEffect, useState, useCallback, Suspense } from 'react'
@@ -554,6 +556,7 @@ const Wrapper = ({configURL, language, config: configObj, isEditor, hostname, sh
 
 export default Wrapper
 ```
+</details>
 
 ## Listener
 ```.js
