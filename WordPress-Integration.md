@@ -12,20 +12,32 @@ your-plugin/
 ├── webpack.config.js      # Webpack configuration
 ```
 
-## Enqueue the script
+## Enqueue the script in the editor
 ```.php
-function my_plugin_enqueue_script() {
+function cove_main_js() {
     // Ensure the script is only enqueued when needed
     wp_enqueue_script(
         'my-plugin-script', // Handle (unique name for the script)
-        plugin_dir_url(__FILE__) . 'js/my-plugin-script.js', // Path to the script
+        plugin_dir_url(__FILE__) . 'dist/main.js', // Path to the script
         array('jquery'), // Optional: dependencies (e.g., jQuery)
         '1.0.0', // Version number
         true // Load in the footer (set to false to load in the header)
     );
 }
+
+function cove_listener_js() {
+    // Ensure the script is only enqueued when needed
+    wp_enqueue_script(
+        'my-plugin-script', // Handle (unique name for the script)
+        plugin_dir_url(__FILE__) . 'listener.js', // Path to the script
+        array('jquery'), // Optional: dependencies (e.g., jQuery)
+        '1.0.0', // Version number
+        true // Load in the footer (set to false to load in the header)
+    );
+}
+add_action('wp_enqueue_scripts', 'cove_main_js');
+add_action('wp_enqueue_scripts', 'cove_listener_js');
 ```
-add_action('wp_enqueue_scripts', 'my_plugin_enqueue_script');
 
 ## Install Dependencies
 `npm install`
