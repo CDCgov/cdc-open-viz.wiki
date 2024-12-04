@@ -1,4 +1,4 @@
-This guide walks you through integrating the necessary files for your custom JavaScript plugin. The plugin includes importing the COVE react components, uses Webpack for bundling, and listens for events to update the page. Follow these steps to set up everything correctly.
+This guide walks you through adding the COVE editor into your WordPress instance. The plugin includes importing the COVE react components, uses Webpack for bundling, and listens for events to update the page. Follow these steps to set up everything correctly.
 
 ## Step 1. Setup Project Structure using the files below
 ```
