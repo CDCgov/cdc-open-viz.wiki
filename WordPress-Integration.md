@@ -559,6 +559,9 @@ export default Wrapper
 </details>
 
 ## Listener
+<details>
+<summary>Click to expand listener.js</summary>
+
 ```.js
 jQuery( document ).ready( function( $ ) {
     var $temporaryInput = $(".cdc-viz-editor-hidden-temp-input");
@@ -715,3 +718,4 @@ jQuery( document ).ready( function( $ ) {
 
 });
 ```
+</details>
