@@ -2,6 +2,9 @@ These docs attempt to share how to create the editor in WordPress.
 
 ## package.json
 
+<details>
+  <summary>Click to expand package.json</summary>
+
 ```.json
     {
         "private": true,
@@ -56,6 +59,8 @@ These docs attempt to share how to create the editor in WordPress.
         }
     }
 ```
+
+</details>
 
 ## webpack.config.js
 ```.js
