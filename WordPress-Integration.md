@@ -754,7 +754,6 @@ jQuery( document ).ready( function( $ ) {
 ```
 </details>
 
-## index.html
 <details>
 <summary>Click to view index.html</summary>
 
