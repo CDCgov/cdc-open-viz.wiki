@@ -88,23 +88,34 @@ It uses Babel for JavaScript and JSX transpilation, handles assets like images a
 <summary>Click to expand webpack.config.js</summary>
 
 ```.js
+// Required imports
 const path = require('path');
 const TerserPlugin = require('terser-webpack-plugin');
 const HtmlWebpackPlugin = require('html-webpack-plugin');
 const svgToMiniDataURI = require('mini-svg-data-uri');
 
 module.exports = (env, { mode }) => ({
-    mode,
-    entry: './src/index.js',
-    devtool: mode === 'development' ? 'inline-source-map' : false,
+    // Mode configuration: 'development' or 'production'
+    mode,  // Set the mode to either 'development' or 'production'
+    
+    // Entry point for bundling
+    entry: './src/index.js',  // Main entry file for your JavaScript code
+
+    // Source map configuration for debugging
+    devtool: mode === 'development' ? 'inline-source-map' : false, // Inline source maps in development for easier debugging
+    
+    // Performance settings to avoid oversized bundles
     performance: {
-        hints: mode === 'development' ? false : 'error',
-        maxEntrypointSize: 512000,
-        maxAssetSize: 512000,
+        hints: mode === 'development' ? false : 'error',  // Disable performance hints in development, show errors in production
+        maxEntrypointSize: 512000,  // Max size for entry points (500 KB)
+        maxAssetSize: 512000,  // Max size for assets (500 KB)
     },
+
+    // Plugins section
     plugins: [
-        // Used for widget loader
+        // Used for generating the main HTML file with injected script tags
         new HtmlWebpackPlugin({
+            // Custom template parameters for the HTML generation
             templateParameters: (compilation, assets, assetTags, options) => {
                 return {
                     compilation,
@@ -114,66 +125,81 @@ module.exports = (env, { mode }) => ({
                         files: assets,
                         options,
                     },
-                    fileName: assets.js[0],
-                    mode: mode,
+                    fileName: assets.js[0],  // The first JavaScript file in the assets
+                    mode: mode,  // Passes the mode (development or production)
                 };
             },
-            template: './src/index.html',
-            inject: false, // Don't auto inject, we custom inject with the template
+            template: './src/index.html',  // Path to the HTML template file
+            inject: false,  // We handle the injection manually in the template
         }),
-        // SSI used inside WCMS for maps
+
+        // A separate template used for the SSI (Server Side Include) integration for WCMS maps
         new HtmlWebpackPlugin({
-            filename: 'ssi.html',
-            template: './src/ssi.html',
-            publicPath: '/TemplatePackage/contrib/widgets/openVizWrapper/dist/',
-            inject: 'body',
+            filename: 'ssi.html',  // Output filename for this specific HTML file
+            template: './src/ssi.html',  // Path to the SSI template file
+            publicPath: '/TemplatePackage/contrib/widgets/openVizWrapper/dist/',  // Base path for assets
+            inject: 'body',  // Injects script tags into the body
         }),
     ],
+
+    // Module resolution configuration
     resolve: {
         alias: {
-            react: path.resolve('./node_modules/react'), // https://github.com/facebook/react/issues/13991 - Needed or else you won't be able to link a package locally
+            // Resolves React to avoid version conflicts when linking a package locally
+            react: path.resolve('./node_modules/react'),
         },
     },
-    stats: 'normal',
+
+    // Stats configuration to control Webpack output
+    stats: 'normal',  // Normal logging for Webpack output
+
+    // Output configuration for bundled files
     output: {
-        path: path.resolve(__dirname, './dist'),
-        publicPath: mode === 'development' ? '/' : '/TemplatePackage/contrib/widgets/openVizWrapper/dist/', // Needed for IE11
-        filename: '[name].js',
+        path: path.resolve(__dirname, './dist'),  // Path for the bundled files
+        publicPath: mode === 'development' ? '/' : '/TemplatePackage/contrib/widgets/openVizWrapper/dist/',  // Public path for assets (root for dev, specific path for production)
+        filename: '[name].js',  // Use entry point name for the output file name
         environment: {
-            arrowFunction: false,
-            bigIntLiteral: false,
-            const: false,
-            destructuring: false,
-            dynamicImport: false,
-            forOf: false,
-            module: false,
+            arrowFunction: false,  // Avoid using arrow functions for IE11 compatibility
+            bigIntLiteral: false,  // Disable BigInt literals
+            const: false,  // Use `var` instead of `const` for older browser support
+            destructuring: false,  // Avoid destructuring assignment for compatibility
+            dynamicImport: false,  // Disable dynamic imports
+            forOf: false,  // Disable `for...of` loops for IE11 compatibility
+            module: false,  // Avoid using ES modules for IE11 support
         },
-        clean: true,
+        clean: true,  // Clean the output directory before each build
     },
+
+    // Development server configuration
     devServer: {
-        open: true,
+        open: true,  // Opens the default browser when the server starts
         overlay: {
-            warnings: false,
-            errors: true,
+            warnings: false,  // Hide warnings in the overlay
+            errors: true,  // Show errors in the overlay
         },
     },
+
+    // Module rules for handling different file types
     module: {
         rules: [
+            // Rule for image files (PNG, JPG, GIF)
             {
                 test: /\.(png|jp(e*)g|gif)$/,
                 use: [
                     {
-                        loader: 'url-loader',
+                        loader: 'url-loader',  // Converts images to base64 URLs
                         options: {
-                            name: 'images/[name].[ext]',
+                            name: 'images/[name].[ext]',  // Output image file names
                         },
                     },
                 ],
             },
+
+            // Rule for JavaScript files (Babel transpiling)
             {
                 exclude: [
-                    /node_modules/,
-                    // Due to symlinking, we have to explicitly exclude these files or Babel will try to parse them.
+                    /node_modules/,  // Exclude node_modules folder
+                    // Explicitly exclude certain files due to symlink issues
                     /cdcchart.js/,
                     /cdcmap.js/,
                     /cdceditor.js/,
@@ -182,54 +208,57 @@ module.exports = (env, { mode }) => ({
                     /cdcwafflechart.js/,
                     /cdcmarkupinclude.js/,
                 ],
-                test: /\.m?js$/,
+                test: /\.m?js$/,  // Test for JavaScript and ES6+ files
                 use: {
-                    loader: 'babel-loader',
+                    loader: 'babel-loader',  // Transpiles JavaScript using Babel
                     options: {
                         presets: [
                             [
-                                '@babel/preset-env',
+                                '@babel/preset-env',  // Transpiles modern JS features for older browsers
                                 {
-                                    useBuiltIns: 'usage',
-                                    corejs: '3.8',
+                                    useBuiltIns: 'usage',  // Only include polyfills that are used
+                                    corejs: '3.8',  // Use core-js version 3.8 for polyfilling
                                     targets: {
-                                        browsers: ['IE 11'],
+                                        browsers: ['IE 11'],  // Target IE11 for compatibility
                                     },
                                 },
                             ],
-                            '@babel/preset-react',
+                            '@babel/preset-react',  // Transpiles React JSX code
                         ],
                     },
                 },
             },
+
+            // Rule for handling CSS/SCSS files
             {
                 test: /\.(sa|sc|c)ss$/i,
                 use: [
-                    // Creates `style` nodes from JS strings
-                    'style-loader',
-                    // Translates CSS into CommonJS
-                    'css-loader',
-                    // Compiles Sass to CSS
-                    'sass-loader',
+                    'style-loader',  // Injects styles into the DOM via <style> tags
+                    'css-loader',  // Resolves CSS files into JavaScript
+                    'sass-loader',  // Compiles Sass to CSS
                 ],
             },
+
+            // Rule for handling SVG files
             {
                 test: /\.svg$/i,
                 use: [
                     {
-                        loader: 'url-loader',
+                        loader: 'url-loader',  // Converts SVGs to data URIs
                         options: {
-                            generator: (content) => svgToMiniDataURI(content.toString()),
+                            generator: (content) => svgToMiniDataURI(content.toString()),  // Minifies SVGs and converts them to data URIs
                         },
                     },
                 ],
             },
         ],
     },
+
+    // Optimization settings for minimizing output
     optimization: {
         minimizer: [
             new TerserPlugin({
-                extractComments: false,
+                extractComments: false,  // Do not extract comments into separate files
             }),
         ],
     },
