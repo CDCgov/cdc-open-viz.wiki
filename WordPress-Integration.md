@@ -1,6 +1,10 @@
 This guide walks you through integrating the necessary files for your custom JavaScript plugin. The plugin includes React components, uses Webpack for bundling, and listens for events to update the page. Follow these steps to set up everything correctly.
 
+
 ## package.json
+This setup configures aproject that uses React, Webpack for bundling, Babel for transpiling, and ESLint for enforcing code quality. It also integrates with Husky and lint-staged to run code quality checks before commits.
+It uses Sass for styling, and it manages assets like images or fonts using loaders.
+The build process is set up for both development and production environments.
 
 <details>
   <summary>Click to expand package.json</summary>
@@ -63,6 +67,9 @@ This guide walks you through integrating the necessary files for your custom Jav
 </details>
 
 ## webpack.config.js
+This Webpack configuration is set up for a React application with development and production optimizations.
+It uses Babel for JavaScript and JSX transpilation, handles assets like images and SVGs, processes styles with Sass, and minifies the JavaScript output in production using Terser. It also generates HTML files using HtmlWebpackPlugin and has a custom public path for deployment. The configuration is designed to ensure compatibility with older browsers (e.g., IE11) and provides a smooth development experience with Webpack’s dev server.
+
 <details>
 <summary>Click to expand webpack.config.js</summary>
 
