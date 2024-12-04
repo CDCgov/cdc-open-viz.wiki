@@ -767,6 +767,7 @@ jQuery( document ).ready( function( $ ) {
 ## index.html
 <details>
 <summary>Click to view index.html</summary>
+
 ```.html
 <!DOCTYPE html>
 <html lang="en">
