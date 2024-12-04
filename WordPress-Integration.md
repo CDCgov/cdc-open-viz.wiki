@@ -795,7 +795,7 @@ jQuery( document ).ready( function( $ ) {
 `npm run start`
 
 
-## Step 4Update enqueue scripts for WP
+## Step 4. Update enqueue scripts for WP
 ```cove-plugin.php
 <?php
 /**
