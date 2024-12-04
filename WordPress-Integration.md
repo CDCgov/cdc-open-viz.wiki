@@ -217,6 +217,9 @@ module.exports = (env, { mode }) => ({
 </details>
 
 ## index.js
+<details>
+<summary>Click to expand index.js</summary>
+
 ```.js
     import 'core-js/stable';
     import 'regenerator-runtime/runtime';
@@ -332,6 +335,7 @@ module.exports = (env, { mode }) => ({
     	});
     }
 ``` 
+</details>
 
 ## wrapper.js
 
