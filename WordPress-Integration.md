@@ -17,9 +17,6 @@ your-plugin/
 
 
 ## package.json
-This setup configures aproject that uses React, Webpack for bundling, Babel for transpiling, and ESLint for enforcing code quality. It also integrates with Husky and lint-staged to run code quality checks before commits.
-It uses Sass for styling, and it manages assets like images or fonts using loaders.
-The build process is set up for both development and production environments.
 
 <details>
   <summary>Click to expand package.json</summary>
@@ -82,9 +79,6 @@ The build process is set up for both development and production environments.
 </details>
 
 ## webpack.config.js
-This Webpack configuration is set up for a React application with development and production optimizations.
-It uses Babel for JavaScript and JSX transpilation, handles assets like images and SVGs, processes styles with Sass, and minifies the JavaScript output in production using Terser. It also generates HTML files using HtmlWebpackPlugin and has a custom public path for deployment. The configuration is designed to ensure compatibility with older browsers (e.g., IE11) and provides a smooth development experience with Webpack’s dev server.
-
 <details>
 <summary>Click to expand webpack.config.js</summary>
 
@@ -260,7 +254,6 @@ module.exports = (env, { mode }) => ({
 </details>
 
 ## index.js
-This script dynamically loads a React-based widget inside specified containers on a web page. It allows for flexibility in how the widget is configured by passing parameters via HTML data attributes or URL query parameters. It also ensures compatibility with both development and production environments and integrates with the CDC’s content management system. The configuration is loaded from a URL or directly passed as a JSON object, and the widget is rendered using React.
 
 <details>
 <summary>Click to expand index.js</summary>
