@@ -1,4 +1,4 @@
-These docs attempt to share how to create the editor in WordPress.
+This guide walks you through integrating the necessary files for your custom JavaScript plugin. The plugin includes React components, uses Webpack for bundling, and listens for events to update the page. Follow these steps to set up everything correctly.
 
 ## package.json
 
