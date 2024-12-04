@@ -763,3 +763,38 @@ jQuery( document ).ready( function( $ ) {
 });
 ```
 </details>
+
+## index.html
+<details>
+<summary>Click to view index.html</summary>
+```.html
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, shrink-to-fit=no"
+    />
+    <title></title>
+    <style type="text/css">
+      body {
+        margin: 0;
+      }
+      .wcms-viz-container {
+        min-height: 100vh;    
+      }
+      .cdc-viz-inner-container {
+        min-height: 100vh;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wcms-viz-container" data-standalone="true"></div>
+    <noscript>You need to enable JavaScript to run this app.</noscript>
+    <% if (mode === "development") { %>
+      <script src="<%= fileName %>"></script>
+    <% } %>
+  </body>
+</html>
+```
