@@ -28,7 +28,7 @@ The build process is set up for both development and production environments.
         "private": true,
         "scripts": {
             "start": "webpack serve --mode development",
-            "build": "npx webpack --mode production; cd ../../../; gulp contrib; cd contrib/widgets/openVizWrapper"
+            "build": "npx webpack --mode production"
         },
         "devDependencies": {
             "@babel/core": "^7.6.4",
